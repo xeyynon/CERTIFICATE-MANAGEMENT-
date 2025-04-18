@@ -1,0 +1,127 @@
+# Local development: `docker compose up --build -d --wait`. Ports bind to 127.0.0.1 and avoid other
+# local stacks (5442, 4100). Passwords come from .env (copy .env.example); compose refuses to start
+# without them. A hosted setup needs its own long random passwords and a reverse proxy (Phase 1+).
+name: certmgmt
+
+services:
+  db:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_USER: cm_owner
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: certmgmt
+    ports: ["127.0.0.1:5442:5432"]
+    volumes: [pgdata:/var/lib/postgresql]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cm_owner -d certmgmt"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+    restart: unless-stopped
+
+  # The only service that holds the owner credential.
+  migrate:
+    build: .
+    # Migrations, then the first signing key if none is usable (idempotent: a second run does nothing).
+    command: ["sh", "-c", "node server/dist/db/migrate.js && node server/dist/modules/credentials/keys-cli.js ensure"]
+    volumes: [appdata:/data]
+    environment:
+      SIGNING_KEYS_DIR: /data/keys
+      DATABASE_OWNER_URL: postgres://cm_owner:${POSTGRES_PASSWORD:?}@db:5432/certmgmt
+      DATABASE_URL: postgres://cm_app:${CM_APP_PASSWORD:?set CM_APP_PASSWORD in .env}@db:5432/certmgmt
+      VERIFY_DATABASE_URL: postgres://cm_verify:${CM_VERIFY_PASSWORD:?set CM_VERIFY_PASSWORD in .env}@db:5432/certmgmt
+    depends_on:
+      db: { condition: service_healthy }
+    restart: "no"
+
+  # ROLE=all: web + worker. It holds only the app-role URL (row-level security applies).
+  app:
+    build: .
+    environment:
+      ROLE: all
+      PORT: "4100"
+      WEB_DIST_DIR: /app/web/dist
+      DATABASE_URL: postgres://cm_app:${CM_APP_PASSWORD:?}@db:5432/certmgmt
+      PUBLIC_BASE_URL: ${PUBLIC_BASE_URL:-http://127.0.0.1:4100}
+      STORAGE_DIR: /data/storage
+      # Static verify copy (Phase 3, S2): the worker writes public verify files here.
+      STATIC_DIR: /data/static
+      SIGNING_KEYS_DIR: /data/keys
+      SMTP_URL: smtp://mail:1025
+      SMTP_ALLOW_PLAINTEXT: "true"   # dev only: the local Mailpit has no TLS. Never set this for a real provider.
+      # Dev only, off unless .env sets it: lets webhooks reach a receiver on this machine (npm run e2e:phase2).
+      WEBHOOK_ALLOW_PRIVATE: ${WEBHOOK_ALLOW_PRIVATE:-}
+      MAIL_FROM: ${MAIL_FROM:-Certificates <certificates@localhost>}
+      BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:?set BETTER_AUTH_SECRET in .env}
+    volumes: [appdata:/data]
+    ports: ["127.0.0.1:4100:4100"]
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:4100/api/health').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+    restart: unless-stopped
+
+  # Optional read-only verify process: `docker compose --profile verify up -d verify`.
+  # It holds only the verify-role URL (public credentials, read-only).
+  verify:
+    build: .
+    profiles: [verify]
+    environment:
+      ROLE: verify
+      PORT: "4100"
+      VERIFY_DATABASE_URL: postgres://cm_verify:${CM_VERIFY_PASSWORD:?}@db:5432/certmgmt
+      # did.json and verify links name the public address (Phase 3, S1).
+      PUBLIC_BASE_URL: ${PUBLIC_BASE_URL:-http://127.0.0.1:4100}
+    ports: ["127.0.0.1:4101:4100"]
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+    restart: unless-stopped
+
+  # Self-host (S3): HTTPS in front of the app, `--profile proxy`. On a server, deploy/compose.prod.yml adds
+  # TRUST_PROXY=1, the https PUBLIC_BASE_URL and real SMTP, and takes the other host ports away (docs/self-host.md).
+  # DOMAIN gets a Let's Encrypt certificate (CADDY_TLS = the ACME e-mail); CADDY_TLS=internal uses Caddy's own
+  # CA for local tests (curl -k). The defaults below only keep this file valid when the profile is off.
+  proxy:
+    image: caddy:2.11.9-alpine   # pinned: newest 2.11 tag on Docker Hub (2026-12-10)
+    profiles: [proxy]
+    environment:
+      DOMAIN: ${DOMAIN:-localhost}
+      CADDY_TLS: ${CADDY_TLS:-internal}
+      HSTS_MAX_AGE: ${HSTS_MAX_AGE:-31536000}
+    ports:
+      - "${PROXY_BIND:-0.0.0.0}:${PROXY_HTTP_PORT:-80}:80"
+      - "${PROXY_BIND:-0.0.0.0}:${PROXY_HTTPS_PORT:-443}:443"
+      - "${PROXY_BIND:-0.0.0.0}:${PROXY_HTTPS_PORT:-443}:443/udp"
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data       # certificates and the internal CA: keep across restarts (Let's Encrypt rate limits)
+      - caddy_config:/config
+    depends_on:
+      app: { condition: service_healthy }
+    restart: unless-stopped
+
+  # Local mail catcher (dev only): SMTP on 127.0.0.1:1125, web inbox on http://127.0.0.1:8125.
+  mail:
+    image: axllent/mailpit:v1.34.1
+    ports: ["127.0.0.1:1125:1025", "127.0.0.1:8125:8025"]
+    restart: unless-stopped
+
+  # Verification with no app and no database (Phase 3, S2): serves the static copy the worker writes.
+  # `docker compose --profile static up -d static-verify` → http://127.0.0.1:4180/v/<publicId>
+  static-verify:
+    image: caddy:2.11.9-alpine
+    profiles: [static]
+    volumes:
+      - appdata:/data:ro
+      - ./deploy/static-verify.Caddyfile:/etc/caddy/Caddyfile:ro
+    ports: ["127.0.0.1:4180:80"]
+    restart: unless-stopped
+
+volumes:
+  pgdata:
+  appdata:
+  caddy_data:
+  caddy_config:

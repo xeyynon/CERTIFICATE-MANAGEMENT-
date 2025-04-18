@@ -1,0 +1,3 @@
+#!/bin/sh
+# Playbook GIT-04/GIT-21: hygiene before every commit. Never bypass with --no-verify.
+node scripts/hygiene.mjs || exit 1

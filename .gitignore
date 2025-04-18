@@ -1,0 +1,21 @@
+node_modules/
+dist/
+coverage/
+.env
+*.env
+!.env.example
+.playwright-mcp/
+*.log
+.DS_Store
+
+# Generated research outputs (re-create with the scripts beside them)
+MD/assets/shape/*.pdf
+MD/assets/shape/*.png
+
+# Signing keys (private) and uploaded files: never committed
+server/.keys/
+server/.storage/
+.storage/
+
+# Backups hold the database and the private signing keys: never committed or copied into an image.
+backups/

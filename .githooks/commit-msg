@@ -1,0 +1,6 @@
+#!/bin/sh
+# Playbook GIT-02: only the user's name on commits; no AI attribution lines.
+if grep -qiE '^Co-Authored-By:|Generated with \[?Claude|noreply@anthropic\.com' "$1"; then
+  echo "commit-msg: remove AI attribution lines (playbook GIT-02)." >&2
+  exit 1
+fi

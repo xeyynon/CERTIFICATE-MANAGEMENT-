@@ -1,0 +1,43 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      db:
+        image: postgres:18-alpine
+        env:
+          POSTGRES_USER: cm_owner
+          POSTGRES_PASSWORD: test_ci_owner
+          POSTGRES_DB: certmgmt
+        ports: ["5442:5432"]
+        options: >-
+          --health-cmd "pg_isready -U cm_owner -d certmgmt"
+          --health-interval 2s --health-timeout 3s --health-retries 30
+    env:
+      DATABASE_OWNER_URL: postgres://cm_owner:test_ci_owner@127.0.0.1:5442/certmgmt
+      DATABASE_URL: postgres://cm_app:test_ci_app@127.0.0.1:5442/certmgmt
+      VERIFY_DATABASE_URL: postgres://cm_verify:test_ci_verify@127.0.0.1:5442/certmgmt
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+          cache: npm
+      - run: npm ci
+      - run: npm run hygiene
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build

@@ -1,0 +1,15 @@
+:80 {
+	# The static verify copy (Phase 3, S2). No `browse`: a directory listing of v/ would expose every holder.
+	root * /data/static
+	header {
+		X-Robots-Tag "noindex, nofollow"
+		Referrer-Policy no-referrer
+		X-Content-Type-Options nosniff
+		Content-Security-Policy "default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+	}
+	@data path /v/*.json /status/*
+	header @data Cache-Control "public, max-age=60, must-revalidate"
+	@page path_regexp ^/v/[A-Za-z0-9_-]{22}/?$
+	rewrite @page /index.html
+	file_server
+}

@@ -1,0 +1,28 @@
+{
+  "name": "certificate-management",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "server",
+    "web"
+  ],
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "db:up": "docker compose up -d --wait db",
+    "migrate": "npm run migrate -w server",
+    "dev:server": "npm run dev -w server",
+    "dev:web": "npm run dev -w web",
+    "test": "npm test -w server",
+    "typecheck": "npm run typecheck -w server && npm run typecheck -w web",
+    "build": "npm run build -w server && npm run build -w web",
+    "hygiene": "node scripts/hygiene.mjs",
+    "check": "npm run hygiene && npm run typecheck && npm test && npm run test:web && npm run test:static-verify && npm run build && npm run build:static-verify -w web",
+    "e2e": "node scripts/e2e.mjs",
+    "e2e:phase2": "node scripts/e2e-phase2.mjs",
+    "test:static-verify": "vitest run --config web/static-verify/vite.config.ts",
+    "test:web": "npm test -w web",
+    "e2e:phase3": "node scripts/e2e-phase3.mjs"
+  }
+}

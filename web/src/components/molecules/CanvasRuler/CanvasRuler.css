@@ -1,0 +1,4 @@
+.ruler__band { fill: var(--canvas-backdrop); }
+.ruler__tick { stroke: var(--text-muted); stroke-width: 0.8; }
+.ruler__num { fill: var(--text-muted); font: 500 8px var(--font); font-variant-numeric: tabular-nums; }
+@media (max-width: 639px) { .ruler__num { display: none; } }

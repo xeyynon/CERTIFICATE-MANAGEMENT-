@@ -1,0 +1,4 @@
+.copy { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--space-1); }
+.copy__note { font: var(--body-2); color: var(--text-muted); }
+.copy__note:empty { display: none; }
+.copy__text { user-select: all; overflow-wrap: anywhere; color: var(--text); }

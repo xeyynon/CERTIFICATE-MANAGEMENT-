@@ -1,0 +1,54 @@
+.appbar { position: sticky; top: 0; z-index: var(--z-sticky); background: var(--surface); border-bottom: 1px solid var(--border); }
+.appbar__inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  min-height: var(--bar-h);
+  padding: var(--space-2) var(--space-3);
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  grid-template-areas: 'brand nav menu';
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+}
+.appbar__brand { grid-area: brand; display: flex; flex-direction: column; min-width: 0; }
+.appbar__product { font: var(--heading-2); }
+.appbar__org { font: var(--caption-1); color: var(--text-muted); overflow-wrap: anywhere; max-width: 28ch; }
+.appbar__nav { grid-area: nav; display: flex; flex-wrap: wrap; gap: 0 var(--space-1); }
+.appbar__menu-link { font: var(--body-2); font-weight: 500; }
+.appbar__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0 var(--space-2);
+  color: var(--text-muted);
+  text-decoration: none;
+  font: var(--body-2);
+  font-weight: 500;
+  border-radius: var(--radius);
+}
+/* Selected section: 600-weight ink + a text underline; colour is never the only signal. */
+.appbar__link[aria-current='page'] { color: var(--text); font-weight: 600; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 6px; }
+.appbar__menu { grid-area: menu; position: relative; justify-self: end; }
+.appbar__panel {
+  position: absolute;
+  right: 0;
+  top: calc(100% + var(--space-1));
+  z-index: var(--z-menu);
+  width: min(320px, calc(100vw - 2 * var(--space-3)));
+  padding: var(--space-3);
+  background: var(--surface);
+  border: 1px solid var(--field-line);
+  border-radius: var(--radius);
+  display: grid;
+  gap: var(--space-3);
+  justify-items: start;
+}
+.appbar__panel[hidden] { display: none; }
+.appbar__who { margin: 0; font: var(--body-2); color: var(--text-muted); }
+.appbar__email { display: block; color: var(--text); font-weight: 500; overflow-wrap: anywhere; }
+@media (max-width: 639px) {
+  .appbar { position: static; }
+  .appbar__inner { grid-template-columns: 1fr auto; grid-template-areas: 'brand menu' 'nav nav'; }
+  .appbar__nav { margin: 0 calc(-1 * var(--space-2)); }
+  .appbar__link { min-height: 40px; padding: 0 var(--space-half) 0 var(--space-2); }
+}

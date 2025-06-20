@@ -1,0 +1,8 @@
+.auth-form { display: grid; gap: var(--space-3); }
+.auth-form__title { margin: 0; font: var(--heading-1); }
+.auth-form__note { margin: 0; font: var(--body-2); color: var(--text); }
+.auth-form__submit { justify-self: start; min-width: 160px; }
+.auth-form__switch { margin: var(--space-2) 0 0; font: var(--body-2); color: var(--text-muted); }
+@media (pointer: coarse) {
+  .auth-form__submit { min-height: 52px; width: 100%; }
+}

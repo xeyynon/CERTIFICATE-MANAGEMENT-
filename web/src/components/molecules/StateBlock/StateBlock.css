@@ -1,0 +1,7 @@
+.state { padding: var(--space-5) 0; max-width: 52ch; }
+.state__title { margin: 0 0 var(--space-2); font: var(--heading-2); }
+.state__body { color: var(--text-muted); }
+.state__body p { margin: 0 0 var(--space-2); }
+.state__action { margin-top: var(--space-3); display: flex; gap: var(--space-2); flex-wrap: wrap; }
+.state--loading .state__title { font: var(--body-1); color: var(--text-muted); }
+.state--error .state__title { color: var(--danger); }

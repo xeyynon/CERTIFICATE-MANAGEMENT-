@@ -1,0 +1,6 @@
+.page-header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--space-3); margin: var(--space-4) 0 var(--space-4); }
+.page-header__text { min-width: 0; flex: 1 1 280px; }
+.page-header__title { margin: 0; font: var(--heading-1); overflow-wrap: anywhere; }
+.page-header__context { margin-top: var(--space-1); color: var(--text-muted); font: var(--body-2); }
+.page-header__context p { margin: 0; }
+.page-header__actions { display: flex; gap: var(--space-2); flex-wrap: wrap; }

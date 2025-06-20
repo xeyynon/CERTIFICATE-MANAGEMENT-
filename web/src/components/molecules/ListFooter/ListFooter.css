@@ -1,0 +1,2 @@
+.list-footer { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); margin-top: var(--space-3); }
+.list-footer__count { font: var(--body-2); color: var(--text-muted); }

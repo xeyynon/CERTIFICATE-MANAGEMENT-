@@ -1,0 +1,2 @@
+.gated { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-2); }
+.gated__why { font: var(--body-2); color: var(--text-muted); }

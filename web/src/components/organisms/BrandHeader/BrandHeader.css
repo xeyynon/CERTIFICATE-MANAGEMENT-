@@ -1,0 +1,4 @@
+/* Issuer letterhead (S3). Tokens only. The logo keeps its own colours; no frame, no tint. */
+.brand-header { display: flex; align-items: center; gap: var(--space-3); margin: 0 0 var(--space-4); }
+.brand-header__logo { display: block; flex: none; height: 48px; width: auto; max-width: 160px; object-fit: contain; }
+.brand-header__name { margin: 0; font: var(--heading-2); overflow-wrap: anywhere; min-width: 0; }

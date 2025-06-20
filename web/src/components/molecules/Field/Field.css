@@ -1,0 +1,22 @@
+.field { display: grid; gap: var(--space-1); min-width: 0; }
+.field__label { font: var(--body-2); font-weight: 500; }
+.field__hint { margin: 0; font: var(--body-2); color: var(--text-muted); }
+.field__error { margin: 0; display: flex; gap: var(--space-1); align-items: flex-start; font: var(--body-2); font-weight: 500; color: var(--danger); }
+.field__error .icon { margin-top: 2px; }
+/* Every control carries a visible edge (>= 3:1, UI-36) on a recessed well. */
+.input {
+  width: 100%;
+  min-height: 40px;
+  padding: var(--space-2) var(--space-half);
+  border: 1px solid var(--field-line);
+  border-radius: var(--radius);
+  background: var(--bg-input);
+  color: var(--text);
+}
+textarea.input { min-height: 88px; resize: vertical; }
+select.input { padding-right: var(--space-5); }
+input[type='file'].input { padding: var(--space-2); }
+.field--invalid .input { border: 2px solid var(--danger); }
+@media (pointer: coarse) {
+  .input { min-height: 44px; }
+}

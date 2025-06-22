@@ -1,0 +1,5 @@
+.certs__name { display: block; }
+.certs__meta { display: block; font: var(--body-2); color: var(--text-muted); overflow-wrap: anywhere; }
+.certs__actions { display: flex; flex-wrap: wrap; gap: var(--space-1); margin: calc(-1 * var(--space-1)) 0; }
+.certs .btn--quiet { padding: 0 var(--space-1); }
+.certs__revoke.btn--quiet { color: var(--danger); }

@@ -1,0 +1,6 @@
+.preview { display: grid; gap: var(--space-2); }
+.preview__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2); }
+.preview__h2 { margin: 0; font: var(--heading-2); }
+.preview__note { margin: 0; font: var(--body-2); color: var(--text-muted); }
+.preview__error { margin: 0; color: var(--danger); font: var(--body-2); font-weight: 500; }
+.preview__frame { width: 100%; aspect-ratio: 4 / 3; border: 1px solid var(--field-line); border-radius: var(--radius); background: var(--surface); }

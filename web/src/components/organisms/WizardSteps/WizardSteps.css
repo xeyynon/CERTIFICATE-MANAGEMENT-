@@ -1,0 +1,27 @@
+.steps { margin: 0 0 var(--space-4); }
+.steps__count { margin: 0 0 var(--space-2); font: var(--body-2); color: var(--text-muted); }
+.steps__count strong { color: var(--text); font-weight: 600; }
+.steps__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-2); }
+.steps__btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 40px;
+  padding: var(--space-1) var(--space-2);
+  border: 1px solid var(--field-line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  font: var(--body-2);
+  text-align: left;
+  cursor: pointer;
+}
+.steps__btn:disabled { cursor: not-allowed; color: var(--text-muted); border-style: dashed; }
+/* Current step: accent edge + 600 weight, never colour alone. */
+.steps__btn[aria-current='step'] { border: 2px solid var(--accent); font-weight: 600; }
+.steps__num { display: inline-flex; align-items: center; justify-content: center; width: 20px; flex-shrink: 0; }
+@media (max-width: 639px) {
+  .steps__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.steps__count:focus { outline: none; }
+.steps__count:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }

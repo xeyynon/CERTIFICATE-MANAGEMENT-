@@ -1,0 +1,8 @@
+.events { display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, 400px); gap: var(--space-5); align-items: start; }
+.events__h2 { margin: 0 0 var(--space-3); font: var(--heading-2); }
+.events__add { background: var(--surface); border-radius: var(--radius); padding: var(--space-3); }
+@media (max-width: 799px) {
+  .events { grid-template-columns: 1fr; }
+  .events__add { order: -1; }
+}
+.events__note { margin: 0; font: var(--body-2); color: var(--text-muted); }

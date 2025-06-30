@@ -1,0 +1,7 @@
+.page { max-width: 1200px; margin: 0 auto; padding: 0 var(--space-3) var(--space-6); }
+.page:focus { outline: none; }
+.skip-link { position: absolute; left: var(--space-2); top: -100px; z-index: var(--z-toast); padding: var(--space-2) var(--space-3); background: var(--surface); color: var(--accent); border: 2px solid var(--focus); border-radius: var(--radius); }
+.skip-link:focus { top: var(--space-2); }
+@media (max-width: 639px) {
+  .page { padding: 0 var(--space-3) var(--space-5); }
+}

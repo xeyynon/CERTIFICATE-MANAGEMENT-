@@ -1,0 +1,15 @@
+/* Settings, Branding (S3). Tokens only; the brand colour itself arrives through --brand / --on-brand (CSSOM). */
+.branding__part { padding-top: var(--space-3); border-top: 1px solid var(--border); }
+.branding__logo { display: block; max-height: 96px; max-width: min(100%, 320px); width: auto; height: auto; }
+.branding__color { display: inline-flex; align-items: center; gap: var(--space-2); }
+.branding__swatch { flex: none; }
+.branding__swatch-edge { stroke: var(--field-line); }
+.branding__color-row { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--space-3); }
+.branding__color-row .field { flex: 0 1 320px; }
+.branding__hex { max-width: 12ch; }
+.branding__picker { display: grid; gap: var(--space-1); }
+.branding__picker-input { width: 56px; height: 40px; padding: 2px; border: 1px solid var(--field-line); border-radius: var(--radius); background: var(--bg-input); cursor: pointer; }
+.branding__picker-input:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.branding__preview { display: grid; gap: var(--space-2); justify-items: start; }
+/* The same fill and text as the public pages' main button. */
+.branding__sample { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--space-3); font-weight: 600; color: var(--on-brand); background: var(--brand); border: 1px solid var(--brand); border-radius: var(--radius); }

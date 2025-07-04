@@ -1,0 +1,19 @@
+.event { display: grid; grid-template-columns: minmax(280px, 400px) minmax(0, 1fr); gap: var(--space-5); align-items: start; }
+.event__h2 { margin: 0 0 var(--space-3); font: var(--heading-2); }
+.event__details { background: var(--surface); border-radius: var(--radius); padding: var(--space-3); display: grid; gap: var(--space-3); justify-items: start; }
+.event__details > form { width: 100%; }
+.event__saved { margin: 0; font: var(--body-2); color: var(--text-muted); }
+.event__saved:empty { display: none; }
+.event__facts { margin: 0; display: grid; grid-template-columns: 7ch minmax(0, 1fr); gap: var(--space-2) var(--space-3); font: var(--body-2); }
+.event__facts dt { color: var(--text-muted); }
+.event__facts dd { margin: 0; overflow-wrap: anywhere; }
+@media (max-width: 899px) {
+  .event { grid-template-columns: 1fr; }
+}
+.event__rules { grid-column: 1; }
+.event__rules .event__h2 { margin: 0; }
+.event__rules-text { margin: 0; font: var(--body-2); overflow-wrap: anywhere; }
+.event__runs { grid-column: 2; grid-row: 1 / span 2; min-width: 0; }
+@media (max-width: 899px) {
+  .event__rules, .event__runs { grid-column: 1; grid-row: auto; }
+}

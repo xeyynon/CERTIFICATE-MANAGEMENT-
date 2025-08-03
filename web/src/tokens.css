@@ -1,0 +1,75 @@
+/* Design tokens. Roles, not colours, are the contract; MD/design_system.md says what each is for and
+   never for. Light values first, every dark value inside the one @media block below (contrast.py and
+   src/tokens.test.ts split the file there). Contrast measured by both. */
+:root {
+  color-scheme: light dark;
+  /* Surfaces: warm register paper, white sheets on it, a recessed well for inputs. */
+  --bg: #f6f5f1;
+  --surface: #ffffff;
+  --surface-sunken: #ecebe6;
+  --bg-input: #ffffff;
+  --canvas-backdrop: #e3e1da;
+  /* Ink */
+  --text: #1b1c1f;
+  --text-muted: #55565c;
+  /* Lines: --border separates (decorative); --field-line edges every input (>= 3:1). */
+  --border: #dad8d0;
+  --field-line: #85837b;
+  /* Action: the one primary action, links, focus, the selected field. */
+  --accent: #1f5fbf;
+  --on-accent: #ffffff;
+  --focus: #1f5fbf;
+  /* Status ink (words and marks only, never fills). */
+  --ok: #1d6b3a;
+  --danger: #b3261e;
+  --on-danger: #ffffff;
+  --scrim: rgb(0 0 0 / 0.45);
+  /* Text on an organisation's brand colour (S3): the server picks one of these two by 4.5:1 contrast
+     (server/src/modules/branding/color.ts). They sit on the brand fill, not the page, so both themes keep them. */
+  --brand-ink-light: #ffffff;
+  --brand-ink-dark: #1b1c1f;
+
+  --radius: 4px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 16px;
+  --space-4: 24px;
+  --space-5: 32px;
+  --space-6: 48px;
+  --space-half: 12px;
+  --font: system-ui, -apple-system, 'Segoe UI', 'Nirmala UI', 'Noto Sans', 'Noto Sans Devanagari', 'Noto Sans Tamil', sans-serif;
+  /* Named type steps (size / line height). */
+  --heading-1: 600 1.5rem/1.25 var(--font);
+  --heading-2: 600 1.125rem/1.35 var(--font);
+  --body-1: 400 1rem/1.5 var(--font);
+  --body-2: 400 0.875rem/1.45 var(--font);
+  --caption-1: 500 0.75rem/1.35 var(--font);
+  --z-sticky: 10;
+  --z-menu: 20;
+  --z-toast: 40;
+  --dur-quick: 120ms;
+  --bar-h: 56px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #161617;
+    --surface: #1f1f21;
+    --surface-sunken: #121213;
+    --bg-input: #121213;
+    --canvas-backdrop: #2a2a2d;
+    --text: #ececee;
+    --text-muted: #a8a8ae;
+    --border: #38383c;
+    --field-line: #7d7d84;
+    --accent: #8ab4ff;
+    --on-accent: #111214;
+    --focus: #8ab4ff;
+    --ok: #6fcf97;
+    --danger: #ff8a80;
+    --on-danger: #111214;
+    --brand-ink-light: #ffffff;
+    --brand-ink-dark: #1b1c1f;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: var(--body-1); }

@@ -1,0 +1,29 @@
+# Production overrides for a self-hosted server (docs/self-host.md). Not used in development.
+# Turned on from .env, so every `docker compose` command and the scripts pick it up:
+#   COMPOSE_FILE=docker-compose.yml:deploy/compose.prod.yml
+#   COMPOSE_PROFILES=proxy
+# Compose refuses to start while a required value below is missing, and names it.
+services:
+  db:
+    ports: !reset []   # only the proxy publishes ports (DEP-05)
+
+  app:
+    ports: !reset []
+    environment:
+      # The address people open; QR codes and e-mail links point here. https makes sign-in cookies Secure.
+      # PUBLIC_PORT only for a local test on a port other than 443 (docs/self-host.md, "Try it locally").
+      PUBLIC_BASE_URL: https://${DOMAIN:?set DOMAIN in .env}${PUBLIC_PORT:+:${PUBLIC_PORT}}
+      # One proxy (Caddy) in front: rate limits key on the visitor, not the proxy. PROXY_HOPS=2 if Cloudflare also proxies.
+      TRUST_PROXY: ${PROXY_HOPS:-1}
+      SMTP_URL: ${SMTP_URL:?set SMTP_URL in .env (your e-mail provider, smtps:// or smtp:// with STARTTLS)}
+      SMTP_ALLOW_PLAINTEXT: "false"
+      MAIL_FROM: ${MAIL_FROM:?set MAIL_FROM in .env, e.g. Certificates <certificates@mail.example.org>}
+
+  # Mailpit is a development catcher: not started on a server.
+  mail:
+    profiles: [devmail]
+
+  proxy:
+    environment:
+      DOMAIN: ${DOMAIN:?set DOMAIN in .env}
+      CADDY_TLS: ${CADDY_TLS:?set CADDY_TLS in .env (your e-mail for Let's Encrypt, or internal for a local test)}

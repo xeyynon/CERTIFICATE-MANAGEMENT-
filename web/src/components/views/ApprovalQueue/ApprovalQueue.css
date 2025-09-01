@@ -1,0 +1,7 @@
+/* Same family as NextSteps on Home (a surface panel with a heading and a short list, UI-108). */
+.queue { padding: var(--space-3); background: var(--surface); border-radius: var(--radius); display: grid; gap: var(--space-2); margin-bottom: var(--space-4); }
+.queue__h2 { margin: 0; font: var(--heading-2); }
+.queue__list { margin: 0; padding-left: var(--space-4); display: grid; gap: var(--space-half); }
+.queue__item { display: grid; gap: 2px; }
+.queue__item a { font-weight: 500; overflow-wrap: anywhere; }
+.queue__note { margin: 0; font: var(--body-2); color: var(--text-muted); overflow-wrap: anywhere; }

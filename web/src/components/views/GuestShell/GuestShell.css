@@ -1,0 +1,7 @@
+/* Left-aligned form column on the page itself, not a centred floating card (ui-ux.md UI-17). */
+.guest { max-width: 1200px; margin: 0 auto; padding: var(--space-6) var(--space-3); }
+.guest > * { max-width: 440px; }
+.guest__product { margin: 0 0 var(--space-5); font: var(--heading-2); }
+@media (max-width: 639px) {
+  .guest { padding-top: var(--space-4); }
+}

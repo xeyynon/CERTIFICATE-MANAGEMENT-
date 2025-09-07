@@ -1,0 +1,5 @@
+.join { display: grid; gap: var(--space-3); justify-items: start; }
+.join p { margin: 0; }
+.join__title { margin: 0; font: var(--heading-1); }
+.join__actions { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.join__note { font: var(--body-2); color: var(--text-muted); }

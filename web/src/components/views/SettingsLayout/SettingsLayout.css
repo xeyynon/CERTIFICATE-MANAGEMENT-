@@ -1,0 +1,32 @@
+/* The settings sections share these (one family of sub-pages, UI-108). The section links use the app
+   bar's selected style: 600-weight ink plus an accent underline, never colour alone. */
+.settings-nav { display: flex; flex-wrap: wrap; gap: 0 var(--space-1); margin: 0 0 var(--space-4); border-bottom: 1px solid var(--border); }
+.settings-nav__link { display: inline-flex; align-items: center; min-height: 40px; padding: 0 var(--space-2); color: var(--text-muted); text-decoration: none; font: var(--body-2); font-weight: 500; }
+.settings-nav__link[aria-current='page'] { color: var(--text); font-weight: 600; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 8px; }
+.sett { display: grid; gap: var(--space-5); min-width: 0; }
+.sett__section { display: grid; gap: var(--space-3); min-width: 0; }
+.sett__h2 { margin: 0; font: var(--heading-2); }
+.sett__h3 { margin: 0; font: var(--body-1); font-weight: 600; }
+.sett__note { margin: 0; font: var(--body-2); color: var(--text-muted); max-width: 70ch; }
+.sett__note:empty { display: none; }
+.sett__form { display: grid; gap: var(--space-3); max-width: 560px; }
+.sett__row { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; }
+.sett__panel { background: var(--surface); border-radius: var(--radius); padding: var(--space-3); display: grid; gap: var(--space-2); }
+.sett__choices { margin: 0; padding: 0; border: 0; display: grid; gap: var(--space-2); }
+.sett__legend { padding: 0; margin-bottom: var(--space-1); font: var(--body-2); font-weight: 500; }
+.sett__choice { display: flex; align-items: flex-start; gap: var(--space-2); padding: var(--space-2) var(--space-half); border: 1px solid var(--field-line); border-radius: var(--radius); background: var(--surface); cursor: pointer; }
+.sett__choice:has(input:checked) { border: 2px solid var(--accent); }
+.sett__choice input { margin: 3px 0 0; width: 18px; height: 18px; flex-shrink: 0; accent-color: var(--accent); }
+.sett__choice-text { display: grid; min-width: 0; }
+.sett__choice-name { font-weight: 500; }
+.sett__choice-meta { font: var(--body-2); color: var(--text-muted); }
+.sett__code { font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace; font-size: 0.8125rem; overflow-wrap: anywhere; }
+.sett__actions { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-2); }
+.sett__facts { margin: 0; display: grid; grid-template-columns: 14ch minmax(0, 1fr); gap: var(--space-2) var(--space-3); font: var(--body-2); }
+.sett__facts dt { color: var(--text-muted); }
+.sett__facts dd { margin: 0; overflow-wrap: anywhere; }
+@media (max-width: 639px) {
+  .settings-nav__link { padding: 0 var(--space-half) 0 var(--space-2); }
+}
+.sett__h2:focus { outline: none; }
+.sett__h2:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }

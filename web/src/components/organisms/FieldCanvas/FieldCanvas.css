@@ -1,0 +1,19 @@
+.canvas { min-width: 0; }
+.canvas__svg { display: block; width: 100%; height: auto; user-select: none; }
+.canvas__page { fill: var(--surface); }
+.canvas__note { fill: var(--text-muted); font: 14px var(--font); }
+.canvas__field { cursor: grab; touch-action: none; outline: none; }
+.canvas__field:active { cursor: grabbing; }
+/* Two strokes so the box reads on light and dark designs: a surface halo under an accent line. */
+.canvas__halo { fill: none; pointer-events: all; stroke: var(--surface); stroke-width: 3; vector-effect: non-scaling-stroke; }
+.canvas__box { fill: none; pointer-events: none; stroke: var(--accent); stroke-width: 1; stroke-dasharray: 4 3; vector-effect: non-scaling-stroke; }
+.canvas__field--selected .canvas__box { stroke-width: 2; stroke-dasharray: none; }
+.canvas__field:focus-visible .canvas__halo { stroke: var(--focus); stroke-width: 6; }
+.canvas__text { pointer-events: none; font-family: var(--font); }
+.canvas__text--serif { font-family: 'Noto Serif', Georgia, 'Times New Roman', serif; }
+.canvas__qr { fill: var(--accent); font-family: var(--font); font-weight: 600; pointer-events: none; }
+.canvas__warn { margin: var(--space-2) 0 0; color: var(--danger); font: var(--body-2); font-weight: 500; }
+@media (forced-colors: active) {
+  .canvas__box { stroke: Highlight; }
+  .canvas__field:focus-visible .canvas__halo { stroke: CanvasText; }
+}

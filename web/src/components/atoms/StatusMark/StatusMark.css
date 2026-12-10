@@ -1,0 +1,4 @@
+.status { display: inline-flex; align-items: center; gap: var(--space-1); font: var(--body-2); white-space: nowrap; }
+.status--muted { color: var(--text-muted); }
+.status--normal { color: var(--text); }
+.status--danger { color: var(--danger); font-weight: 500; }

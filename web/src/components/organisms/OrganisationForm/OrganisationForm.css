@@ -1,0 +1,2 @@
+.org-form { display: grid; gap: var(--space-3); max-width: 440px; justify-items: start; }
+.org-form .field { width: 100%; }

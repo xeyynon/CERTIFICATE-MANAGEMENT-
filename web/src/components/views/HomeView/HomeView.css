@@ -1,0 +1,2 @@
+.home__runs { margin-top: var(--space-5); display: grid; gap: var(--space-2); }
+.home__h2 { margin: 0; font: var(--heading-2); }

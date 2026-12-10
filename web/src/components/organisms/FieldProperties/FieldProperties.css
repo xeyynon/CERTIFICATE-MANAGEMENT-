@@ -1,0 +1,13 @@
+.props { display: grid; gap: var(--space-3); }
+.props__title { margin: 0; font: var(--heading-2); overflow-wrap: anywhere; }
+.props__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); }
+.props__align { margin: 0; padding: 0; border: 0; display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-3); }
+.props__legend { padding: 0; margin-bottom: var(--space-1); font: var(--body-2); font-weight: 500; }
+.props__radio { display: inline-flex; align-items: center; gap: var(--space-1); min-height: 32px; font: var(--body-2); }
+.props__radio input { accent-color: var(--accent); width: 18px; height: 18px; margin: 0; }
+.props__colour { display: flex; gap: var(--space-2); align-items: center; }
+.props__colour input[type='color'] { flex-shrink: 0; width: 40px; height: 40px; padding: 2px; border: 1px solid var(--field-line); border-radius: var(--radius); background: var(--bg-input); }
+.props__remove { justify-self: start; }
+@media (pointer: coarse) {
+  .props__radio { min-height: 44px; }
+}

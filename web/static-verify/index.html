@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="referrer" content="no-referrer" />
+    <link rel="icon" href="data:," />
+    <title>Certificate check</title>
+    <script type="module" src="/src/main.ts"></script>
+  </head>
+  <body>
+    <main class="verify">
+      <p class="verify__domain">
+        You are on <strong id="verify-host"></strong>. Check that this matches the address printed on the certificate. A look-alike address is a fake check.
+      </p>
+      <h1 class="verify__title">Certificate check</h1>
+      <p class="verify__muted verify__small">
+        This page checks the certificate in your browser, against files the issuer published. It works even when the issuer’s main site is down.
+      </p>
+      <div id="verify-live" role="status" aria-live="polite">
+        <noscript><p>This check needs JavaScript to verify the certificate’s signature in your browser.</p></noscript>
+      </div>
+      <button type="button" id="verify-retry" class="verify__button" hidden>Try again</button>
+
+      <form id="verify-form" class="verify__form" novalidate>
+        <h2 class="verify__subtitle">Check a certificate</h2>
+        <label for="verify-input">Certificate ID or verify link</label>
+        <div class="verify__row">
+          <input id="verify-input" class="verify__input" autocomplete="off" spellcheck="false" placeholder="Paste the link from the QR code" />
+          <button type="submit" class="verify__button">Check certificate</button>
+        </div>
+        <p id="verify-input-error" class="verify__field-error" role="alert" hidden></p>
+      </form>
+    </main>
+  </body>
+</html>

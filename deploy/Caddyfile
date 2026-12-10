@@ -1,0 +1,15 @@
+# Caddy in front of the app (compose profile `proxy`; docs/self-host.md). Values come from the proxy service's
+# environment: DOMAIN (the site address), CADDY_TLS (your e-mail for Let's Encrypt, or `internal` for a local
+# test with Caddy's own CA), HSTS_MAX_AGE (0 for local tests).
+{
+	# Nothing outside the container needs the admin API. Change this file, then `docker compose restart proxy`.
+	admin off
+}
+
+{$DOMAIN} {
+	tls {$CADDY_TLS}
+	encode zstd gzip
+	header Strict-Transport-Security "max-age={$HSTS_MAX_AGE}"
+	# Caddy sets X-Forwarded-For/-Proto/-Host; the app trusts exactly one hop (TRUST_PROXY=1).
+	reverse_proxy app:4100
+}

@@ -37,7 +37,7 @@ async function api(path, { method = 'GET', json, form, headers = {}, base = BASE
   let data; try { data = JSON.parse(text); } catch { data = text; }
   return { status: res.status, data };
 }
-const jpeg = () => new Blob([readFileSync(new URL('../MD/assets/arch-bench/template85.jpg', import.meta.url))], { type: 'image/jpeg' });
+const jpeg = () => new Blob([readFileSync(new URL('./fixtures/certificate-background.jpg', import.meta.url))], { type: 'image/jpeg' });
 
 let stopped = false;
 try {

@@ -46,7 +46,7 @@ check('create event', r.status === 201, `status ${r.status} ${JSON.stringify(r.d
 const eventId = r.data.id;
 const fd = new FormData();
 fd.set('name', 'Winner design'); fd.set('defaultRole', 'Winner');
-fd.set('file', new Blob([readFileSync(process.argv[2] ?? new URL('../MD/assets/arch-bench/template85.jpg', import.meta.url))], { type: 'image/jpeg' }), 'background.jpg');
+fd.set('file', new Blob([readFileSync(process.argv[2] ?? new URL('./fixtures/certificate-background.jpg', import.meta.url))], { type: 'image/jpeg' }), 'background.jpg');
 r = await api('/api/templates', { method: 'POST', form: fd });
 check('upload template', r.status === 201, `status ${r.status} ${JSON.stringify(r.data).slice(0, 160)}`);
 const templateId = r.data.id;

@@ -82,7 +82,7 @@ try {
   check('rule set saved (attendance ≥ 75)', r.status === 200 || r.status === 201, `status ${r.status} ${JSON.stringify(r.data).slice(0, 160)}`);
   const fd = new FormData();
   fd.set('name', 'Course design');
-  fd.set('file', new Blob([readFileSync(new URL('../MD/assets/arch-bench/template85.jpg', import.meta.url))], { type: 'image/jpeg' }), 'bg.jpg');
+  fd.set('file', new Blob([readFileSync(new URL('./fixtures/certificate-background.jpg', import.meta.url))], { type: 'image/jpeg' }), 'bg.jpg');
   r = await owner('/api/templates', { method: 'POST', form: fd });
   const versionId = r.data.versionId;
   check('template uploaded', r.status === 201 && !!versionId, `status ${r.status}`);

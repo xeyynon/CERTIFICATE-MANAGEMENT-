@@ -19,3 +19,6 @@ server/.storage/
 
 # Backups hold the database and the private signing keys: never committed or copied into an image.
 backups/
+
+# Project notes, research and session logs stay on the author's machine (the repository is public; DEC-018).
+MD/

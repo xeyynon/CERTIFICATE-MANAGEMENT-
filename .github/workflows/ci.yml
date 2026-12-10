@@ -31,7 +31,7 @@ jobs:
       DATABASE_URL: postgres://cm_app:test_ci_app@127.0.0.1:5442/certmgmt
       VERIFY_DATABASE_URL: postgres://cm_verify:test_ci_verify@127.0.0.1:5442/certmgmt
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-node@v4
         with:
           node-version-file: .node-version

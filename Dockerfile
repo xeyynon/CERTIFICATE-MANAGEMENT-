@@ -1,6 +1,6 @@
 # One image for every ROLE (all | web | worker | verify) and for migrations.
 # Pinned to the newest node:24 alpine tag on Docker Hub (2026-12-09); local dev uses 24.24.0 (.node-version). Bump when 24.24.0-alpine is published.
-FROM node:24.23.0-alpine AS build
+FROM node:26.14.0-alpine AS build
 WORKDIR /app
 COPY package.json package-lock.json ./
 COPY server/package.json server/
@@ -10,7 +10,7 @@ COPY server server
 COPY web web
 RUN npm run build -w server && npm run build -w web && npm run build:static-verify -w web
 
-FROM node:24.23.0-alpine
+FROM node:26.14.0-alpine
 WORKDIR /app
 ENV NODE_ENV=production
 COPY package.json package-lock.json ./
